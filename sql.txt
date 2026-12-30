@@ -1,0 +1,79 @@
+
+create database store;
+use store;
+create table countries(
+    code int primary key ,
+    name varchar(20)unique ,
+    continent_name varchar(20)not null
+);
+
+create table users(
+    id int primary key auto_increment ,
+    full_name varchar(20) ,
+    email varchar(20)unique ,
+    gender char(1)check ( gender in ('m','f' )),
+    date_of_birth varchar(15),
+    created_at datetime default current_timestamp,
+    country_code int,
+    foreign key (country_code)
+    references countries(code)
+
+);
+
+create table orders(
+    id int primary key auto_increment,
+    user_id int,
+    status varchar(6) check ( status in ('start','finish')),
+    created_at datetime default current_timestamp,
+    foreign key (user_id)
+    references users(id)
+);
+create table products(
+    id int primary key auto_increment,
+    name varchar(10) not null ,
+    price int default 0,
+    status varchar(10) check ( status in ('valid', 'expired')),
+    created_at datetime default current_timestamp
+);
+create table order_products(
+    order_id int ,
+    product_id int ,
+    quantity int default 0,
+    primary key (order_id,product_id),
+    foreign key (order_id)
+    references orders(id),
+    foreign key (product_id)
+    references products (id)
+);
+
+insert into countries(code, name, continent_name)
+values (2,'Saudi Arabia','Asia');
+insert into users( full_name, email, gender, date_of_birth, country_code)
+values ('Nora', 'nora@gmail.com', 'f', '2002-05-15', 2);
+insert into orders( user_id, status)
+values (4, 'start');
+insert into products (name, price, status)
+values ('Laptop', 3000, 'valid');
+insert into order_products(order_id, product_id, quantity)
+values (4, 2, 2);
+update countries set name ='Saudi '
+where code=2;
+show tables ;
+
+delete from products
+where id= 4;
+
+select *from countries;
+
+select * from users;
+
+select * from orders;
+
+select *from products;
+
+select * from order_products;
+
+
+
+
+
